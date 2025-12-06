@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useMemo } from "react";
+import { createContext, useContext, useState, useMemo, useEffect } from "react";
 
 const GlobalStateContext = createContext(null);
 
@@ -9,12 +9,47 @@ export function GlobalStateProvider({ children }) {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
-  const value = useMemo(
+  
+useEffect(() => {
+  if (theme === "dark") {
+    document.documentElement.classList.add("dark");
+  } else {
+    document.documentElement.classList.remove("dark");
+  }
+}, [theme]);
+
+const [currentUser, setCurrentUser] = useState(null);
+
+  // Load user from localStorage on first mount (for basic persistence)
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedUser = window.localStorage.getItem("currentUser");
+      if (savedUser) {
+        setCurrentUser(savedUser);
+      }
+    }
+  }, []);
+  
+  // Persist user to localStorage
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      if (currentUser) {
+        window.localStorage.setItem("currentUser", currentUser);
+      } else {
+        window.localStorage.removeItem("currentUser");
+      }
+    }
+  }, [currentUser]);
+
+
+const value = useMemo(
     () => ({
       theme,
       toggleTheme,
+      currentUser,
+      setCurrentUser,
     }),
-    [theme]
+    [theme,currentUser]
   );
 
   return (

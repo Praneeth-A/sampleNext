@@ -6,8 +6,8 @@ export default function MainLayout({ children }) {
       <Head>
         <title>Sample Next.js App</title>
       </Head>
-      <div className="min-h-screen flex flex-col">
-        <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
+      <div className="min-h-screen flex flex-col dark:bg-slate-900/80">
+        <header className="border-b border-slate-800 backdrop-blur">
           <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
             <span className="font-semibold tracking-tight">
               <span className="text-indigo-400">next</span>-sample

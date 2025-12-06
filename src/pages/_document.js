@@ -10,7 +10,8 @@ class MyDocument extends Document {
           <meta name="description" content="Sample Next.js app with clean structure" />
           <link rel="icon" href="/favicon.ico" />
         </Head>
-        <body className="bg-slate-900 text-slate-100">
+        <body>
+          {/* className="bg-slate-900 text-slate-100" */}
           <Main />
           <NextScript />
         </body>
