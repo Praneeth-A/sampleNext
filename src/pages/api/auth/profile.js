@@ -11,7 +11,7 @@ export default async function handler(req, res) {
     }
 
     if (newUsername.length < 3 || newUsername.length > 20) {
-      return res.status(400).json({ error: "Username must be 3–20 characters long." });
+      return res.status(400).json({ error: "Username must be 3-20 characters long." });
     }
 
     if (/\s/.test(newUsername)) {
@@ -40,7 +40,10 @@ export default async function handler(req, res) {
         { $set: { username: newUsername, password: newPassword } }
       );
 
-      return res.status(200).json({ message: "Profile updated.", username: newUsername });
+      return res.status(200).json({
+        message: "Profile updated.",
+        username: newUsername,
+      });
     } catch (err) {
       console.error("Profile update error:", err);
       return res.status(500).json({ error: "Internal server error." });

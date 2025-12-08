@@ -8,6 +8,7 @@ export default function SignupPage() {
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [role, setRole] = useState("user"); // user | seller
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -16,7 +17,7 @@ export default function SignupPage() {
       return "Both fields are required.";
     }
     if (username.length < 3 || username.length > 20) {
-      return "Username must be 3-20 characters long.";
+      return "Username must be 3–20 characters long.";
     }
     if (/\s/.test(username)) {
       return "Username cannot contain spaces.";
@@ -45,7 +46,7 @@ export default function SignupPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ username, password, role }),
       });
 
       const data = await res.json();
@@ -56,7 +57,6 @@ export default function SignupPage() {
         return;
       }
 
-      // Signup successful -> redirect to login
       router.push("/login");
     } catch (err) {
       console.error(err);
@@ -71,7 +71,7 @@ export default function SignupPage() {
         <div className="w-full max-w-md p-6 rounded-2xl border border-slate-800 bg-slate-900/80">
           <h1 className="text-2xl font-semibold mb-2">Sign up</h1>
           <p className="text-sm text-slate-400 mb-6">
-            Create an account with a username and password.
+            Create an account as a user or seller.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -95,6 +95,18 @@ export default function SignupPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="new-password"
               />
+            </div>
+
+            <div>
+              <label className="block text-sm mb-1">Role</label>
+              <select
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+              >
+                <option value="user">User</option>
+                <option value="seller">Seller</option>
+              </select>
             </div>
 
             {error && (

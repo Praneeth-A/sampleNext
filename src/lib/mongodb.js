@@ -4,9 +4,7 @@ const uri = process.env.MONGODB_URI;
 const options = {};
 
 if (!uri) {
-  throw new Error(
-    "Please add your MONGODB_URI to .env.local"
-  );
+  throw new Error("Please add your MONGODB_URI to .env.local");
 }
 
 let client;
@@ -25,9 +23,18 @@ if (process.env.NODE_ENV === "development") {
 
 export default clientPromise;
 
-export async function getUsersCollection() {
+const getDb = async () => {
   const client = await clientPromise;
   const dbName = process.env.MONGODB_DB || "next_sample_db";
-  const db = client.db(dbName);
+  return client.db(dbName);
+};
+
+export async function getUsersCollection() {
+  const db = await getDb();
   return db.collection("users");
+}
+
+export async function getMoviesCollection() {
+  const db = await getDb();
+  return db.collection("movies");
 }

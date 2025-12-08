@@ -19,8 +19,11 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Invalid username or password." });
     }
 
-    // In a real app you’d create a session / JWT.
-    return res.status(200).json({ message: "Login successful.", username });
+    return res.status(200).json({
+      message: "Login successful.",
+      username: user.username,
+      role: user.role || "user",
+    });
   } catch (err) {
     console.error("Login error:", err);
     return res.status(500).json({ error: "Internal server error." });

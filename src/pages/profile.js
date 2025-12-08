@@ -15,12 +15,11 @@ export default function ProfilePage() {
   const [isUpdating, setIsUpdating] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Redirect to login if not logged in
   useEffect(() => {
     if (!currentUser) {
       router.push("/login");
     } else {
-      setNewUsername(currentUser);
+      setNewUsername(currentUser.username);
     }
   }, [currentUser, router]);
 
@@ -43,7 +42,7 @@ export default function ProfilePage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          currentUsername: currentUser,
+          currentUsername: currentUser.username,
           newUsername,
           newPassword,
         }),
@@ -57,7 +56,9 @@ export default function ProfilePage() {
         return;
       }
 
-      setCurrentUser(data.username);
+      setCurrentUser((prev) =>
+        prev ? { ...prev, username: data.username } : null
+      );
       setMessage("Profile updated successfully.");
       setIsUpdating(false);
       setNewPassword("");
@@ -67,9 +68,7 @@ export default function ProfilePage() {
       setIsUpdating(false);
     }
   };
-const handleLogout = async () => {
-setCurrentUser(null);
-router.push("/login");}
+
   const handleDelete = async () => {
     if (!currentUser) return;
 
@@ -88,7 +87,7 @@ router.push("/login");}
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ username: currentUser }),
+        body: JSON.stringify({ username: currentUser.username }),
       });
 
       const data = await res.json();
@@ -109,6 +108,11 @@ router.push("/login");}
     }
   };
 
+  const handleLogout = () => {
+    setCurrentUser(null);
+    router.push("/login");
+  };
+
   return (
     <MainLayout>
       <div className="max-w-5xl mx-auto py-10">
@@ -116,11 +120,19 @@ router.push("/login");}
           <Sidebar />
 
           <div className="flex-1 space-y-6">
-            <div>
-              <h1 className="text-2xl font-semibold mb-2">Profile</h1>
-              <p className="text-sm text-slate-400">
-                Update your username and password, or delete your account.
-              </p>
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-2xl font-semibold mb-2">Profile</h1>
+                <p className="text-sm text-slate-400">
+                  Update your username and password, or delete your account.
+                </p>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="px-3 py-2 text-xs rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800"
+              >
+                Logout
+              </button>
             </div>
 
             <form onSubmit={handleUpdate} className="space-y-4 max-w-md">
@@ -156,7 +168,6 @@ router.push("/login");}
                 </p>
               )}
 
-              <div className="flex gap-7">
               <button
                 type="submit"
                 disabled={isUpdating}
@@ -164,22 +175,15 @@ router.push("/login");}
               >
                 {isUpdating ? "Updating..." : "Update Profile"}
               </button>
-              <button
-                type="button"
-                onClick={handleLogout }
-               className="px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-600 disabled:opacity-60 text-sm font-medium"
-              >
-                Logout
-              </button>
-              </div>
             </form>
-             <div className="max-w-md pt-4 border-t border-slate-800 mt-6">
+
+            <div className="max-w-md pt-4 border-t border-slate-800 mt-6">
               <h2 className="text-sm font-semibold mb-2 text-red-400">
                 Danger zone
               </h2>
               <p className="text-xs text-slate-400 mb-3">
-                Deleting your account will remove your username and password
-                from the database.
+                Deleting your account will remove your user record and any
+                associated data.
               </p>
               <button
                 onClick={handleDelete}

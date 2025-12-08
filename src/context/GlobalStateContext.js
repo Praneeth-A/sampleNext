@@ -25,7 +25,12 @@ const [currentUser, setCurrentUser] = useState(null);
     if (typeof window !== "undefined") {
       const savedUser = window.localStorage.getItem("currentUser");
       if (savedUser) {
-        setCurrentUser(savedUser);
+        try {
+          const parsed = JSON.parse(saved);
+          setCurrentUser(parsed);
+        } catch {
+          // ignore
+        }
       }
     }
   }, []);

@@ -35,8 +35,16 @@ export default function LoginPage() {
         return;
       }
 
-      setCurrentUser(data.username);
-      router.push("/");
+      const userObj = { username: data.username, role: data.role };
+      setCurrentUser(userObj);
+
+      if (data.role === "admin") {
+        router.push("/admin");
+      } else if (data.role === "seller") {
+        router.push("/seller");
+      } else {
+        router.push("/");
+      }
     } catch (err) {
       console.error(err);
       setError("Something went wrong. Please try again.");
@@ -50,7 +58,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md p-6 rounded-2xl border border-slate-800 bg-slate-900/80">
           <h1 className="text-2xl font-semibold mb-2">Login</h1>
           <p className="text-sm text-slate-400 mb-6">
-            Enter your credentials to access the home page.
+            Enter your credentials to access the platform.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
